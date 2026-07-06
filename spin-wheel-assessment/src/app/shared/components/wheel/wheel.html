@@ -5,6 +5,10 @@
     alt="Selection pointer"
   />
   <div [class]="style.wheel" [style]="wheelStyle()">
-    <img [class]="style.jackpot" src="assets/wheel/jackpot.png" alt="Jackpot segment" />
+    @for (segment of segments; track segment.image) {
+      <div [class]="style.segment" [style]="segment.wrapperStyle">
+        <img [class]="style.segmentImage" [src]="segment.image" [style]="segment.imageStyle" alt="" />
+      </div>
+    }
   </div>
 </div>

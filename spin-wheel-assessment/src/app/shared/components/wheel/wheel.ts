@@ -1,17 +1,25 @@
 import { Component, computed, output, signal } from '@angular/core';
 
-const SEGMENT_COUNT = 8;
+interface WheelSegment {
+  image: string;
+  colour: string;
+}
+
+const WHEEL_SEGMENTS: WheelSegment[] = [
+  { image: 'jackpot.png', colour: 'var(--colour-special)' },
+  { image: '0.png', colour: 'var(--colour-palette-one)' },
+  { image: '20.png', colour: 'var(--colour-palette-two)' },
+  { image: '30.png', colour: 'var(--colour-palette-three)' },
+  { image: '40.png', colour: 'var(--colour-palette-four)' },
+  { image: '50.png', colour: 'var(--colour-palette-one)' },
+  { image: '100.png', colour: 'var(--colour-palette-two)' },
+  { image: '200.png', colour: 'var(--colour-palette-three)' },
+];
+
+const SEGMENT_COUNT = WHEEL_SEGMENTS.length;
 const SPIN_DURATION_MS = 14400;
 const SPIN_ROTATIONS = 5;
-const JACKPOT_INDEX = 0;
 const POINTER_ANGLE = 90;
-
-const SEGMENT_COLOURS = [
-  'var(--colour-palette-one)',
-  'var(--colour-palette-two)',
-  'var(--colour-palette-three)',
-  'var(--colour-palette-four)',
-];
 
 @Component({
   selector: 'app-wheel',
@@ -30,8 +38,19 @@ export class Wheel {
     wrapper: 'wheel-wrapper',
     wheel: 'wheel',
     pointer: 'wheel-pointer',
-    jackpot: 'wheel-jackpot',
+    segment: 'wheel-segment',
+    segmentImage: 'wheel-segment-image',
   } as const;
+
+  protected readonly segments = WHEEL_SEGMENTS.map(({ image }, index) => {
+    const centerAngle = index * (360 / SEGMENT_COUNT);
+
+    return {
+      image: `assets/wheel/${image}`,
+      wrapperStyle: { transform: `rotate(${centerAngle}deg)` },
+      imageStyle: { transform: 'translateX(-50%) rotate(-90deg)' },
+    };
+  });
 
   protected readonly wheelStyle = computed(() => ({
     transform: `rotate(${this.rotation()}deg)`,
@@ -69,17 +88,11 @@ export class Wheel {
 
   private segmentGradient(): string {
     const segmentAngle = 360 / SEGMENT_COUNT;
-    const stops: string[] = [];
-
-    for (let index = 0; index < SEGMENT_COUNT; index++) {
-      const colour =
-        index === JACKPOT_INDEX
-          ? 'var(--colour-special)'
-          : SEGMENT_COLOURS[index % SEGMENT_COLOURS.length];
+    const stops = WHEEL_SEGMENTS.map(({ colour }, index) => {
       const start = index * segmentAngle;
       const end = start + segmentAngle;
-      stops.push(`${colour} ${start}deg ${end}deg`);
-    }
+      return `${colour} ${start}deg ${end}deg`;
+    });
 
     return `conic-gradient(from ${-segmentAngle / 2}deg, ${stops.join(', ')})`;
   }

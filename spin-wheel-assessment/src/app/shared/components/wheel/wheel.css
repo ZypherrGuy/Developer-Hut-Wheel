@@ -13,12 +13,16 @@
   border: 4px solid var(--colour-primary);
 }
 
-.wheel-jackpot {
+.wheel-segment {
+  position: absolute;
+  inset: 0;
+}
+
+.wheel-segment-image {
   position: absolute;
   top: 16%;
   left: 50%;
   width: 22%;
-  transform: translateX(-50%) rotate(-90deg);
 }
 
 .wheel-pointer {
