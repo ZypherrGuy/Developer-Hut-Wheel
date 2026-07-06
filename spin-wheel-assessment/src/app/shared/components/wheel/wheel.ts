@@ -3,17 +3,18 @@ import { Component, computed, output, signal } from '@angular/core';
 export interface WheelSegment {
   image: string;
   colour: string;
+  label: string;
 }
 
 const WHEEL_SEGMENTS: WheelSegment[] = [
-  { image: 'jackpot.png', colour: 'var(--colour-special)' },
-  { image: '0.png', colour: 'var(--colour-palette-one)' },
-  { image: '20.png', colour: 'var(--colour-palette-two)' },
-  { image: '30.png', colour: 'var(--colour-palette-three)' },
-  { image: '40.png', colour: 'var(--colour-palette-four)' },
-  { image: '50.png', colour: 'var(--colour-palette-one)' },
-  { image: '100.png', colour: 'var(--colour-palette-two)' },
-  { image: '200.png', colour: 'var(--colour-palette-three)' },
+  { image: 'jackpot.png', colour: 'var(--colour-special)', label: 'Jackpot' },
+  { image: '0.png', colour: 'var(--colour-palette-one)', label: '0 points' },
+  { image: '20.png', colour: 'var(--colour-palette-two)', label: '20 points' },
+  { image: '30.png', colour: 'var(--colour-palette-three)', label: '30 points' },
+  { image: '40.png', colour: 'var(--colour-palette-four)', label: '40 points' },
+  { image: '50.png', colour: 'var(--colour-palette-one)', label: '50 points' },
+  { image: '100.png', colour: 'var(--colour-palette-two)', label: '100 points' },
+  { image: '200.png', colour: 'var(--colour-palette-three)', label: '200 points' },
 ];
 
 const SEGMENT_COUNT = WHEEL_SEGMENTS.length;
@@ -42,11 +43,12 @@ export class Wheel {
     segmentImage: 'wheel-segment-image',
   } as const;
 
-  protected readonly segments = WHEEL_SEGMENTS.map(({ image }, index) => {
+  protected readonly segments = WHEEL_SEGMENTS.map(({ image, label }, index) => {
     const centerAngle = index * (360 / SEGMENT_COUNT);
 
     return {
       image: `assets/wheel/${image}`,
+      label,
       wrapperStyle: { transform: `rotate(${centerAngle}deg)` },
       imageStyle: { transform: 'translateX(-50%) rotate(-90deg)' },
     };
@@ -79,11 +81,15 @@ export class Wheel {
     this.spinSound.play();
 
     this.rotation.update(nextRotation);
+  }
 
-    setTimeout(() => {
-      this.spinning.set(false);
-      this.spinFinished.emit(this.winningSegment());
-    }, SPIN_DURATION_MS);
+  protected onWheelTransitionEnd(event: TransitionEvent): void {
+    if (event.propertyName !== 'transform' || event.target !== event.currentTarget) {
+      return;
+    }
+
+    this.spinning.set(false);
+    this.spinFinished.emit(this.winningSegment());
   }
 
   private winningSegment(): WheelSegment {

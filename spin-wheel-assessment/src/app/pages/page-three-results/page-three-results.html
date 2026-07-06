@@ -2,7 +2,7 @@
   @if (result(); as segment) {
     <h1 [class]="style.title">Congratulations!</h1>
     <p [class]="style.subtitle">Here's what you won:</p>
-    <img [class]="style.image" [src]="'assets/wheel/' + segment.image" alt="Your result" />
+    <img [class]="style.image" [src]="'assets/wheel/' + segment.image" [alt]="segment.label" />
   } @else {
     <p>No Award Allocated, Redirecting...</p>
   }

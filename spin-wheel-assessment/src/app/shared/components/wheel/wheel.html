@@ -4,10 +4,19 @@
     src="assets/wheel/arrow-left-direction-white-icon.webp"
     alt="Selection pointer"
   />
-  <div [class]="style.wheel" [style]="wheelStyle()">
+  <div
+    [class]="style.wheel"
+    [style]="wheelStyle()"
+    (transitionend)="onWheelTransitionEnd($event)"
+  >
     @for (segment of segments; track segment.image) {
       <div [class]="style.segment" [style]="segment.wrapperStyle">
-        <img [class]="style.segmentImage" [src]="segment.image" [style]="segment.imageStyle" alt="" />
+        <img
+          [class]="style.segmentImage"
+          [src]="segment.image"
+          [style]="segment.imageStyle"
+          [alt]="segment.label"
+        />
       </div>
     }
   </div>
