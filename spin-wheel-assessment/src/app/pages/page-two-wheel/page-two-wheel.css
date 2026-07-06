@@ -4,3 +4,10 @@
   align-items: center;
   gap: 32px;
 }
+
+.wheel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}

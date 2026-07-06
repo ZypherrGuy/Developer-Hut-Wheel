@@ -4,6 +4,7 @@ const SEGMENT_COUNT = 8;
 const SPIN_DURATION_MS = 14400;
 const SPIN_ROTATIONS = 5;
 const JACKPOT_INDEX = 0;
+const POINTER_ANGLE = 90;
 
 const SEGMENT_COLOURS = [
   'var(--colour-palette-one)',
@@ -38,6 +39,17 @@ export class Wheel {
   }));
 
   spin(): void {
+    this.beginSpin((current) => current + SPIN_ROTATIONS * 360 + Math.floor(Math.random() * 360));
+  }
+
+  spinToJackpot(): void {
+    this.beginSpin((current) => {
+      const deltaToPointer = (((POINTER_ANGLE - current) % 360) + 360) % 360;
+      return current + SPIN_ROTATIONS * 360 + deltaToPointer;
+    });
+  }
+
+  private beginSpin(nextRotation: (current: number) => number): void {
     if (this.spinning()) {
       return;
     }
@@ -46,8 +58,7 @@ export class Wheel {
     this.spinSound.currentTime = 0;
     this.spinSound.play();
 
-    const randomOffset = Math.floor(Math.random() * 360);
-    this.rotation.update((current) => current + SPIN_ROTATIONS * 360 + randomOffset);
+    this.rotation.update(nextRotation);
 
     setTimeout(() => this.spinning.set(false), SPIN_DURATION_MS);
   }

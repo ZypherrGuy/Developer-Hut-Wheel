@@ -12,5 +12,6 @@ import { Wheel } from '../../shared/components/wheel/wheel';
 export class PageTwoWheel {
   protected readonly style = {
     page: 'wheel-page',
+    actions: 'wheel-actions',
   } as const;
 }
