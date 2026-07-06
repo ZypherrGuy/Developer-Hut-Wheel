@@ -1,1 +1,3 @@
-<p>button works!</p>
+<button class="button" [style]="buttonStyle()" [type]="type()" (click)="handleClick()">
+  {{ label() }}
+</button>
