@@ -13,6 +13,10 @@ import { WelcomeHeader } from '../../shared/components/welcome-header/welcome-he
 export class PageOneSplash {
   private readonly router = inject(Router);
 
+  protected readonly style = {
+    splash: 'splash',
+  } as const;
+
   protected onGetStarted(): void {
     this.router.navigate(['/wheel']);
   }
