@@ -1,1 +1,13 @@
 @import './styles/colours.css';
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--colour-primary);
+  font-family: Inter, ui-sans-serif;
+  background: var(--colour-background);
+}
