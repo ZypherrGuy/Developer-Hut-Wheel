@@ -3,10 +3,9 @@
   display: grid;
   place-items: center;
   padding: 24px;
-  background:
-    radial-gradient(circle at top, var(--colour-glow), transparent 36%), var(--colour-background);
+  background: var(--colour-base);
 }
 
-.shell__content {
+.shell-content {
   width: min(100%, 720px);
 }

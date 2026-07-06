@@ -9,5 +9,5 @@ body {
   min-width: 320px;
   color: var(--colour-primary);
   font-family: Inter, ui-sans-serif;
-  background: var(--colour-background);
+  background: var(--colour-base);
 }

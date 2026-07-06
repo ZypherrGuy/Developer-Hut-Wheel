@@ -9,6 +9,6 @@ import { Component } from '@angular/core';
 export class Shell {
   protected readonly style = {
     shell: 'shell',
-    content: 'shell__content',
+    content: 'shell-content',
   } as const;
 }
