@@ -11,6 +11,7 @@ type ButtonType = 'button' | 'submit' | 'reset';
 export class Button {
   label = input.required<string>();
   type = input<ButtonType>('button');
+  disabled = input(false);
 
   backgroundColor = input('var(--colour-palette-one)');
   borderColor = input('var(--colour-palette-one)');
@@ -23,6 +24,8 @@ export class Button {
   }));
 
   protected handleClick(): void {
-    this.pressed.emit();
+    if (!this.disabled()) {
+      this.pressed.emit();
+    }
   }
 }

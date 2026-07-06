@@ -1,1 +1,4 @@
-<p>page-two-wheel works!</p>
+<div [class]="style.page">
+  <app-wheel #wheel />
+  <app-button label="Spin The Wheel" [disabled]="wheel.spinning()" (pressed)="wheel.spin()" />
+</div>

@@ -20,3 +20,9 @@
   background: var(--colour-primary);
   color: var(--colour-base);
 }
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
