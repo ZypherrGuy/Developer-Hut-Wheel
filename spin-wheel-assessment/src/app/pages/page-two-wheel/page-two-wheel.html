@@ -1,5 +1,5 @@
 <div [class]="style.page">
-  <app-wheel #wheel />
+  <app-wheel #wheel (spinFinished)="onSpinFinished()" />
   <div [class]="style.actions">
     <app-button label="Spin The Wheel" [disabled]="wheel.spinning()" (pressed)="wheel.spin()" />
     <app-button

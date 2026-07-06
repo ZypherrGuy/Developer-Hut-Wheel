@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
 
 import { Button } from '../../shared/components/button/button';
 import { Wheel } from '../../shared/components/wheel/wheel';
@@ -10,8 +11,14 @@ import { Wheel } from '../../shared/components/wheel/wheel';
   styleUrl: './page-two-wheel.css',
 })
 export class PageTwoWheel {
+  private readonly router = inject(Router);
+
   protected readonly style = {
     page: 'wheel-page',
     actions: 'wheel-actions',
   } as const;
+
+  protected onSpinFinished(): void {
+    this.router.navigate(['/results']);
+  }
 }

@@ -1,4 +1,4 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, output, signal } from '@angular/core';
 
 const SEGMENT_COUNT = 8;
 const SPIN_DURATION_MS = 14400;
@@ -24,6 +24,7 @@ export class Wheel {
   private readonly spinSound = new Audio('assets/sounds/spinwheel.wav');
 
   readonly spinning = signal(false);
+  readonly spinFinished = output<void>();
 
   protected readonly style = {
     wrapper: 'wheel-wrapper',
@@ -60,7 +61,10 @@ export class Wheel {
 
     this.rotation.update(nextRotation);
 
-    setTimeout(() => this.spinning.set(false), SPIN_DURATION_MS);
+    setTimeout(() => {
+      this.spinning.set(false);
+      this.spinFinished.emit();
+    }, SPIN_DURATION_MS);
   }
 
   private segmentGradient(): string {
