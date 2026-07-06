@@ -1,6 +1,6 @@
 import { Component, computed, output, signal } from '@angular/core';
 
-interface WheelSegment {
+export interface WheelSegment {
   image: string;
   colour: string;
 }
@@ -32,7 +32,7 @@ export class Wheel {
   private readonly spinSound = new Audio('assets/sounds/spinwheel.wav');
 
   readonly spinning = signal(false);
-  readonly spinFinished = output<void>();
+  readonly spinFinished = output<WheelSegment>();
 
   protected readonly style = {
     wrapper: 'wheel-wrapper',
@@ -82,8 +82,16 @@ export class Wheel {
 
     setTimeout(() => {
       this.spinning.set(false);
-      this.spinFinished.emit();
+      this.spinFinished.emit(this.winningSegment());
     }, SPIN_DURATION_MS);
+  }
+
+  private winningSegment(): WheelSegment {
+    const segmentAngle = 360 / SEGMENT_COUNT;
+    const wheelFaceAngle = (((POINTER_ANGLE - this.rotation()) % 360) + 360) % 360;
+    const index = Math.round(wheelFaceAngle / segmentAngle) % SEGMENT_COUNT;
+
+    return WHEEL_SEGMENTS[index];
   }
 
   private segmentGradient(): string {
