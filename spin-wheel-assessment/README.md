@@ -12,5 +12,6 @@ Its a small game with a spinning wheel that shows the result you landed on.
 
 - VS Code
 - GitKraken (Repository Management)
+- Canva/Photo Pea (Asset Editing)
 
 # Install Steps

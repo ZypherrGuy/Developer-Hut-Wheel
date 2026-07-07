@@ -17,3 +17,6 @@ Anything regarding the planning can be found under Developer-Hut-Wheel/Planning
 
 4. In terms of design and colour pallete:
    Not to waste time I just grabbed the first colour palette that came up online on a simple google search
+
+5. Not having used Angular much before, I am used to how React uses CSS modules by default:
+   I researched how this can be done similar, as a css reference, not specifically modules, and found the best approach hence [class]

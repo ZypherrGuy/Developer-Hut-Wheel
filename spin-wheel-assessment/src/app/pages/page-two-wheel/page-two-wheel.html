@@ -1,0 +1,11 @@
+<div [class]="style.page">
+  <app-wheel #wheel (spinFinished)="onSpinFinished($event)" />
+  <div [class]="style.actions">
+    <app-button label="Spin The Wheel" [disabled]="wheel.spinning()" (pressed)="wheel.spin()" />
+    <app-button
+      label="Win The Jackpot"
+      [disabled]="wheel.spinning()"
+      (pressed)="wheel.spinToJackpot()"
+    />
+  </div>
+</div>

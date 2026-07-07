@@ -1,0 +1,36 @@
+.wheel-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wheel {
+  position: relative;
+  width: clamp(240px, 60vw, 480px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 4px solid var(--colour-primary);
+}
+
+.wheel-segment {
+  position: absolute;
+  inset: 0;
+}
+
+.wheel-segment-image {
+  position: absolute;
+  top: 16%;
+  left: 50%;
+  width: 22%;
+}
+
+.wheel-pointer {
+  position: absolute;
+  top: 50%;
+  right: 1px;
+  z-index: 1;
+  width: clamp(15px, 6vw, 40px);
+  height: clamp(15px, 6vw, 40px);
+  transform: translateY(-50%);
+}
